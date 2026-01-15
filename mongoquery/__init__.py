@@ -79,13 +79,13 @@ class Query(object):
     def _path_exists(self, operator, condition, entry):
         keys_list = list(operator.split('.'))
         for i, k in enumerate(keys_list):
-            if isinstance(entry, Sequence) and not k.isdigit():
+            if is_non_string_sequence(entry) and not k.isdigit():
                 for elem in entry:
                     operator = '.'.join(keys_list[i:])
                     if self._path_exists(operator, condition, elem) == condition:
                         return condition
                 return not condition
-            elif isinstance(entry, Sequence):
+            elif is_non_string_sequence(entry):
                 k = int(k)
             try:
                 entry = entry[k]
