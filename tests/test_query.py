@@ -435,3 +435,19 @@ class TestQuery(TestCase):
         collection = [{"a": "5"}, {"a": "567"}]
         self.assertEqual([], self._query({"a": 5}, collection))
         self.assertEqual([{"a": "5"}], self._query({"a": "5"}, collection))
+
+    def test_exists_path_through_string_value(self):
+        collection = [
+            {"a": {"b": "string_value"}},
+            {"a": {"b": {"c": "found"}}},
+        ]
+
+        self.assertEqual(
+            [collection[1]],
+            self._query({"a.b.c": {"$exists": True}}, collection=collection)
+        )
+
+        self.assertEqual(
+            [collection[0]],
+            self._query({"a.b.c": {"$exists": False}}, collection=collection)
+        )
